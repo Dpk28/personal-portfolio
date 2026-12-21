@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Deepak Bansal — portfolio
 
-## Getting Started
-
-First, run the development server:
+Next.js App Router, TypeScript and Tailwind CSS. The page is statically rendered with client-side enhancements for navigation, portraits and galleries.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| File | What it controls |
+| --- | --- |
+| `src/content/site.ts` | Profile, bio, statistics, navigation, contact links and résumé path |
+| `src/content/work.ts` | Project summaries, technical notes, results, illustration choices and earlier work |
+| `src/content/skills.ts` | Skill groups and logos from `simple-icons` |
+| `src/content/experience.ts` | Roles, award photos and additional recognition |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Replace the résumé at `public/Deepak-Bansal-Resume.pdf`. Award photos live in `public/awards/`.
 
-## Learn More
+The hybrid portrait uses a transparent cutout at `public/deepak-bansal-hero.png`, made from the original `public/deepak-bansal.png`. For a new portrait, use a square transparent PNG with similar framing. The canvas renderer in `src/lib/portrait.ts` reads the cutout’s alpha channel and draws the photo and ASCII layers once. Floating code and particles animate while visible. Motion follows the device’s reduced-motion setting.
 
-To learn more about Next.js, take a look at the following resources:
+<details>
+<summary>Portrait cutout prompt</summary>
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+I used the built-in image generator with `public/deepak-bansal.png` as the source and transparency enabled. The output is `public/deepak-bansal-hero.png`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> Remove only the light beige studio background from the supplied original portrait and return a transparent PNG cutout. Preserve the exact original photograph, full color, 1:1 square crop, subject size, head position, identity, glasses with reflections, face, hairstyle, ears including both earlobes, beard, both shoulders, complete outline of the sleeves and crossed arms as visible down to the original bottom edge. Trace the fine contours carefully. No retouching, no new details, no white halo, no stroke or shadow, no transparency inside the face or jacket. The person must stay identical. Do not add text, effects, background, or borders.
 
-## Deploy on Vercel
+</details>
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The layout imports Tailwind from `src/app/globals.css` and the design system and responsive layouts from `src/app/portfolio.css`. The project illustrations are generated in `src/components/ProjectArt.tsx`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Before deploying
+
+Set `NEXT_PUBLIC_SITE_URL` as shown in `.env.example` so canonical URLs and social previews point to the public domain.
+
+## Cloud marks
+
+The local logos in `public/logos/` use the [AWS wordmark](https://commons.wikimedia.org/wiki/File:Amazon_Web_Services_Logo.svg) with white lettering for the dark background and the [Microsoft Azure icon](https://commons.wikimedia.org/wiki/File:Microsoft_Azure.svg).
