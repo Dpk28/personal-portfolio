@@ -46,10 +46,10 @@ function distanceToEdge(pixels: Uint8ClampedArray) {
 // in the original photo’s 800×800 coordinates.
 export const portraitOutline = [
   // Left temple, crown and the small part above the right temple
-  "M246 210 C243 188 228 171 238 139 Q243 128 251 110",
-  "C268 88 275 75 294 67 Q308 60 325 51 Q335 46 354 42",
-  "C370 33 409 31 431 36 L450 39 C482 42 514 98 487 124",
-  "Q506 126 509 132 C513 140 511 163 515 179 Q519 197 516 216",
+  "M248 210 C246 190 232 171 240 140 Q245 128 253 111",
+  "C270 90 278 76 296 68 Q309 63 326 53 Q336 48 355 44",
+  "C372 36 408 33 430 39 L449 43 C481 46 511 99 485 125",
+  "Q503 127 507 133 C511 141 509 163 513 180 Q517 197 515 216",
   // Temple, right ear, earlobe and jaw
   "Q516 229 511 250 C524 244 533 247 532 261",
   "L531 281 C531 289 526 292 524 299 Q520 315 523 322",
@@ -61,15 +61,15 @@ export const portraitOutline = [
   "C708 640 727 659 723 692 Q733 722 730 735 Q747 736 752 769",
   "Q755 790 765 800 H58",
   // Left sleeve, shoulder and collar
-  "C54 767 56 727 55 698 Q52 657 61 627 L69 596",
-  "Q76 568 94 557 C102 554 106 554 114 547 L171 506",
-  "Q184 495 203 486 Q219 478 228 470 C237 463 245 465 252 456",
-  "Q261 450 263 442 C265 435 275 433 278 422",
-  "Q277 413 280 401 C281 394 275 387 284 376",
+  "C54 767 56 727 55 698 Q52 657 61 627 L70 596",
+  "Q78 568 95 557 C103 554 108 554 114 547 L171 506",
+  "Q184 495 204 486 Q221 479 224 476 C229 469 236 465 247 463",
+  "C251 462 251 456 256 454 Q262 450 263 442",
+  "C265 435 277 432 279 422 Q278 413 281 401 C282 394 275 387 284 376",
   // Follow the cheek into the small notch beneath the left earlobe.
-  "Q280 358 277 341 C269 350 258 350 260 338",
+  "Q280 358 277 340 Q275 339 273 341 C267 350 258 349 260 338",
   "C264 325 255 312 247 300 C242 293 243 283 242 272",
-  "C241 260 248 257 261 263 C254 252 249 234 246 210 Z",
+  "C241 260 248 257 261 263 C255 252 251 234 248 210 Z",
 ].join(" ");
 
 function luminance(pixels: Uint8ClampedArray, offset: number) {
@@ -106,7 +106,7 @@ function renderPhoto(context: CanvasRenderingContext2D, source: HTMLImageElement
     const rim = Math.exp(-0.12 * distance[i]);
     if (alpha > 0.45) light[i] = alpha * clamp(tone + rim * 0.42);
     const illumination = 1.04 - 0.55 * clamp((x - 320) / 225) - 0.3 * clamp((y - 370) / 220);
-    const gray = 7 + 249 * clamp(tone * illumination + rim * 0.18) + (random() - 0.5) * 8;
+    const gray = 7 + 249 * clamp(tone * illumination + rim * 0.18 * (1 - tone)) + (random() - 0.5) * 8;
     pixels[j] = gray * 1.02;
     pixels[j + 1] = gray;
     pixels[j + 2] = gray * 0.98;

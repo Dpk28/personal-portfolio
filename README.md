@@ -20,10 +20,10 @@ npm run build && npm start
 
 Replace the résumé at `public/Deepak-Bansal-Resume.pdf`. Award photos live in `public/awards/`.
 
-The hybrid portrait uses a transparent cutout at `public/deepak-bansal-hero.png`, made from the original `public/deepak-bansal.png`. For a new portrait, use a square transparent PNG with similar framing. The canvas renderer in `src/lib/portrait.ts` reads the cutout’s alpha channel and draws the photo and ASCII layers once. Floating code and particles animate while visible. Motion follows the device’s reduced-motion setting.
+The hybrid portrait uses the original `public/deepak-bansal.png`. The photo, code and static fallback share the hand-traced `portraitOutline` in `src/lib/portrait.ts`. When changing photos, retrace the outline in an 800 × 800 coordinate system and check the hairline against the new background. The canvas draws the photo and code layers once. Floating code and particles animate while visible and respect the device’s reduced-motion setting.
 
 <details>
-<summary>Portrait cutout prompt</summary>
+<summary>Earlier cutout experiment (unused in the hero)</summary>
 
 I used the built-in image generator with `public/deepak-bansal.png` as the source and transparency enabled. The output is `public/deepak-bansal-hero.png`.
 
